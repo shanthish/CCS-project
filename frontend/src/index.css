@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tn-maroon: #800000;
+  --color-tn-green: #228B22;
+  --color-tn-gold: #FFD700;
+  --color-tn-white: #FFFFFF;
+  
+  --shadow-tn: 0 8px 32px 0 rgba(0,0,0,0.05);
+}
+
+:root {
+  --tn-maroon: #800000;
+  --tn-green: #228B22;
+  --tn-white: #FFFFFF;
+  --tn-gold: #FFD700;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800;
+  font-family: 'Outfit', sans-serif;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(128, 0, 0, 0.03) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, rgba(34, 139, 34, 0.03) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, rgba(128, 0, 0, 0.03) 0, transparent 50%);
+  background-attachment: fixed;
+}
+
+.tn-gradient {
+  background: linear-gradient(135deg, #800000 0%, #a51d1d 50%, #800000 100%);
+}
+
+.tn-gradient-gold {
+  background: linear-gradient(135deg, #FFD700 0%, #FDB931 100%);
+}
+
+.glass-card {
+  @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-tn;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  @apply shadow-xl shadow-black/10;
+}
+
+.btn-primary {
+  @apply relative overflow-hidden bg-tn-maroon text-white px-8 py-3 rounded-2xl font-bold transition-all duration-300 shadow-lg active:scale-95 hover:-translate-y-0.5;
+}
+
+.btn-secondary {
+  @apply relative overflow-hidden bg-tn-green text-white px-8 py-3 rounded-2xl font-bold transition-all duration-300 shadow-lg active:scale-95 hover:-translate-y-0.5;
+}
+
+.input-field {
+  @apply w-full px-5 py-4 rounded-2xl border border-slate-200 bg-white/50 backdrop-blur-sm focus:ring-4 focus:ring-red-900/10 focus:border-tn-maroon outline-none transition-all duration-300 text-slate-700 placeholder:text-slate-400;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
